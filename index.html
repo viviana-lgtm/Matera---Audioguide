@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Matera – audioguide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f8f8f8;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    audio {
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .chapter {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .chapter:hover {
+      transform: scale(1.01);
+    }
+
+    .number {
+      background: #0066cc;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .title {
+      flex-grow: 1;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .play {
+      font-size: 1.4rem;
+      color: #0066cc;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎧 Matera – audioguide</h1>
+
+<audio id="audio" controls>
+  <source src="audioguida audioguida hu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="chapter" onclick="goTo(0)">
+  <div class="number">1</div>
+  <div class="title">Alta Murgia</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(185)">
+  <div class="number">2</div>
+  <div class="title">Matera története</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(334)">
+  <div class="number">3</div>
+  <div class="title">Palombaro Lungo</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(439)">
+  <div class="number">4</div>
+  <div class="title">A három ív kilátója</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(494)">
+  <div class="number">5</div>
+  <div class="title">San Pietro Barisano templom</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(586)">
+  <div class="number">6</div>
+  <div class="title">„Maria Santissima della Bruna” székesegyház</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(692)">
+  <div class="number">7</div>
+  <div class="title">Santa Maria de Idris barlangtemplom</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(816)">
+  <div class="number">8</div>
+  <div class="title">San Pietro Caveoso templom</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(933)">
+  <div class="number">9</div>
+  <div class="title">Casa-Grotta</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(1022)">
+  <div class="number">10</div>
+  <div class="title">Piazzetta Pascoli tér</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(1055)">
+  <div class="number">11</div>
+  <div class="title">Történetek és érdekességek</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(1060)">
+  <div class="number">12</div>
+  <div class="title">Matera és a mozi</div>
+  <div class="play">▶️</div>
+</div>
+
+<div class="chapter" onclick="goTo(1118)">
+  <div class="number">13</div>
+  <div class="title">A védőszent ünnepe</div>
+  <div class="play">▶️</div>
+</div>
+
+<script>
+  const audio = document.getElementById("audio");
+
+  function goTo(seconds) {
+    audio.currentTime = seconds;
+    audio.play();
+  }
+</script>
+
+</body>
+</html>
